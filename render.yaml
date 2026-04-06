@@ -1,0 +1,28 @@
+services:
+  # FastAPI backend
+  - type: web
+    name: adaptive-rag-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+
+  # Streamlit frontend
+  - type: web
+    name: adaptive-rag-frontend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: streamlit run streamlit_app/home.py --server.port 10000 --server.headless true --server.address 0.0.0.0
+    plan: free
+    envVars:
+      - key: PYTHON_BASE_URL
+        sync: false  # Set to your backend's public Render URL, e.g. https://adaptive-rag-backend.onrender.com
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false

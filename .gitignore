@@ -1,0 +1,28 @@
+venv/
+.env
+users.json
+agent_eval_log.jsonl
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# OS
+.DS_Store
+
+# Vector database
+faiss_index/
+
+# User data
+streamlit_app/chat_history/
+streamlit_app/users.json
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+.idea/
